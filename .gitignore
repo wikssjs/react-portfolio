@@ -30,3 +30,12 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# Superdesign temporary exports and captures
+.superdesign/tmp/
+.superdesign/context/
+.superdesign/context-files.json
+.superdesign/pending-upload.md
+/test-results/
+/playwright-report/
+/local-archive/

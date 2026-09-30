@@ -6,27 +6,20 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint pages components content lib tests playwright.config.js",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@formspree/react": "^2.4.1",
-    "@next/font": "13.1.1",
-    "@vercel/analytics": "^1.0.0",
-    "animate.css": "^4.1.1",
-    "aos": "^2.3.4",
-    "bootstrap": "^5.2.3",
-    "bootstrap-icons": "^1.10.3",
-    "eslint": "8.31.0",
-    "eslint-config-next": "13.1.1",
-    "next": "13.1.1",
-    "normalize.css": "^8.0.1",
+    "next": "16.3.8",
     "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-intl": "^6.4.1",
-    "typewriter-effect": "^2.21.0"
+    "react-dom": "18.2.0"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.14",
-    "next-purgecss": "^4.0.0"
+    "@fontsource/inter": "^5.2.0",
+    "@fontsource/space-grotesk": "^5.2.0",
+    "@playwright/test": "^1.56.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "16.3.8"
   }
 }

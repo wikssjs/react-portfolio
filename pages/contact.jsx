@@ -1,16 +1,4 @@
-import { useEffect } from 'react';
-import { useRouter } from 'next/router';
-
-/**
- *
- * @returns Page contact
- */
-export default function Contact() {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.replace('/#contact');
-  }, [router]);
-
-  return null;
+export default function LegacyPage() { return null; }
+export function getServerSideProps({ locale }) {
+  return { redirect: { destination: `${locale === 'en' ? '/en' : ''}/#contact`, permanent: true } };
 }

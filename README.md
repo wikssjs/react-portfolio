@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# James Bell — Portfolio
 
-## Getting Started
+Portfolio FR/EN en Next.js Pages Router : accueil, six études de cas, présentation, contact direct et CV. Le design utilise CSS 3D progressive ; aucun service tiers n'est nécessaire à l'exécution.
 
-First, run the development server:
+## Démarrer
 
-```bash
+Node.js 24 et npm. Installer les dépendances de développement pour compiler (polices et outils inclus).
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir http://localhost:3000. Français : / ; anglais : /en. Contenu pré-rendu, navigation Next.js. Pas d'export HTML autonome : les redirections, robots et sitemap nécessitent Next.js.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Vérifier
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+```sh
+npm run lint
+npm test
+npm run build
+npm run test:e2e
+npm audit
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+Playwright nécessite Chromium : `npm exec -- playwright install chromium`. Sous Linux minimal, installer ses bibliothèques système selon le diagnostic Playwright. Une installation Chromium existante peut être sélectionnée via `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Pour les tests sur production : compiler, arrêter tout serveur de développement sur le port 3100, puis `E2E_PRODUCTION=1 npm run test:e2e`. La configuration lance elle-même le serveur. Les variables de domaine doivent être identiques au build et au test.
 
-## Learn More
+## Déployer
 
-To learn more about Next.js, take a look at the following resources:
+Aucune clé API, base de données, ni secret requis. Aucun déploiement n'est exécuté automatiquement par ce projet.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Choisir le domaine et l'hébergeur.
+2. Définir `NEXT_PUBLIC_SITE_URL` sur l'origine HTTPS réelle, sans chemin, avant de compiler. Voir .env.example. Ne pas utiliser le domaine de démonstration des tests.
+3. Vercel : importer ce dépôt, preset Next.js, Node 24, installation `npm ci`, build `npm run build`. Configurer le domaine dans Vercel. Pour un serveur Node : mêmes étapes, puis `npm start` derrière un proxy HTTPS.
+4. Vérifier /robots.txt, /sitemap.xml, les canoniques, le CV et le contact sur le domaine final.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Sans variable, le portfolio est volontairement en **noindex** : aucun domaine inventé, robots interdit le crawl et sitemap retourne 404. Avec une origine, le sitemap expose les 14 pages FR/EN et les canoniques utilisent cette origine. Un changement de domaine exige une nouvelle compilation. Laisser la variable vide pour les environnements de prévisualisation, même chez l'hébergeur.
 
-## Deploy on Vercel
+## Modifier
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `content/profile.mjs` : coordonnées, présentation, liens CV.
+- `content/projects.mjs` : projets et études de cas dans les deux langues.
+- `content/copy.mjs` : libellés et textes communs.
+- `styles/Portfolio.module.css`, `styles/CaseStudy.module.css` : design.
+- `public/projects/` : captures des sites publics (1440 × 1000).
+- `public/James-cv-2025.pdf`, `public/james-cv-2025-EN.pdf` : CV existants, non actualisés par cette refonte. Respecter la casse.
+- `public/social-card.svg` : source de la carte de partage ; réexporter le PNG 1200 × 630 après modification.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Les anciennes routes /web, /android, /apropos et /contact redirigent côté serveur vers les sections correspondantes. Aucun formulaire ne simule un envoi : le bouton de contact ouvre le logiciel de messagerie.
+
+## Archives
+
+Le dossier `component/` contient les anciens composants, qui ne sont plus importés par les routes actives. Les anciens médias de projets restent présents pour éviter une suppression non demandée. Les installateurs Windows et les anciens fichiers SEO ont été retirés de public et conservés dans `local-archive/legacy-public/` (ignoré par Git), ainsi que dans l'historique Git. Ils ne doivent pas être réintroduits en production.
+
+La refonte n'utilise ni CDN Superdesign ni scripts d'analytics. Les polices sont servies localement.

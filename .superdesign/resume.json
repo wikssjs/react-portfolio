@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "/": {
+      "targetKind": "existing-ui",
+      "projectId": "6589e96c-2205-4a4d-a816-43d645feeb5a",
+      "baselineDraftId": "0c484258-6bea-4db1-a492-a3baac1ede0c",
+      "activeDraftId": "0c484258-6bea-4db1-a492-a3baac1ede0c",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/context/source-group-1.md",
+        ".superdesign/context/source-group-2.md",
+        ".superdesign/context/source-group-3.md",
+        ".superdesign/context/styles/About.module.css",
+        ".superdesign/context/styles/Contact.module.css",
+        ".superdesign/context/styles/Footer.module.css",
+        ".superdesign/context/styles/Hero.module.css",
+        ".superdesign/context/styles/Layout.module.css",
+        ".superdesign/context/styles/Navbar.module.css",
+        ".superdesign/context/styles/ProjectCard.module.css",
+        ".superdesign/context/styles/ProjectsSection.module.css",
+        ".superdesign/context/styles/Skills.module.css",
+        ".superdesign/context/styles/globals.css"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "286e3b2b771de9443f0fc35c160eb220ddf05bd8c5aa8aabeaae4431346395d6",
+        ".superdesign/context/source-group-1.md": "ce16aa9c0fa35196fe00d7c4ffabc937db446eb208399adde85bb0be3c423019",
+        ".superdesign/context/source-group-2.md": "c5f0d547d7485491eea89399729f6307d0ef6619d05bba08621615120c558254",
+        ".superdesign/context/source-group-3.md": "5d400decc2ca8275a77d9e30041cff599c6035348c5cc44f3d0c95181adc3d1d",
+        ".superdesign/context/styles/About.module.css": "f4f4a06038acc22d4c037a7b15de49e66a58b38679d7b094051bfbf8f79ee7f6",
+        ".superdesign/context/styles/Contact.module.css": "92cd864e15d7fd6c95eefcac7f5691afb8bde0a0e735d4f2321f47dec9a74eaa",
+        ".superdesign/context/styles/Footer.module.css": "31afa44b237e4e8c0c2f45c3e3c513ba25d3e0d28536287171cda221b5568cf7",
+        ".superdesign/context/styles/Hero.module.css": "e57c10723eaab33ee38c546e123bdcc5f7b4492f198fa3313e58c0d464c4a602",
+        ".superdesign/context/styles/Layout.module.css": "640131b2779b05565fc767e3825028c0ea421720e50fbb6cd017a90e98149a88",
+        ".superdesign/context/styles/Navbar.module.css": "698a245e0d6be6ea14885737b34006467680dc77d425181889d0f21b0154d736",
+        ".superdesign/context/styles/ProjectCard.module.css": "6f53f33bf483479111d6ac4a903ad6f7bd009b8f4b1c380b6e56d9120d0bb326",
+        ".superdesign/context/styles/ProjectsSection.module.css": "c20e9fca36812c184adf135495ab4c24d39417d8c06c317674be154e6f0b1bc0",
+        ".superdesign/context/styles/Skills.module.css": "198f7e5dbdb16bb127201f8e05e1b567417c203d178c80904ada3edbac3a22d5",
+        ".superdesign/context/styles/globals.css": "d541779f10142aa531e273222756aac9d135bcf05fbfd99970bd45e481413409"
+      },
+      "components": [
+        {
+          "name": "LegacyNavbar",
+          "id": "c1c5aacf-61bb-40d5-88ed-33b7334eb3c5",
+          "sourcePath": ".superdesign/tmp/legacy-navbar.html"
+        },
+        {
+          "name": "LegacyFooter",
+          "id": "30abfbbe-0041-4c7f-8bd4-efa4168c59fd",
+          "sourcePath": ".superdesign/tmp/legacy-footer.html"
+        }
+      ],
+      "drafts": {
+        "0c484258-6bea-4db1-a492-a3baac1ede0c": {
+          "title": "James Bell — Portfolio",
+          "visualDirection": "Graphite, acid green, sculptural CSS 3D; 2080 is figurative only, never displayed",
+          "currentVersion": 4
+        }
+      },
+      "updatedAt": "2026-09-30T17:54:47.463Z",
+      "referenceIds": [
+        "d698470d-63c0-4a82-98d7-50e4ab50b757",
+        "8507b401-02c5-4ae5-8777-839ee87fece8",
+        "2160df92-5b3e-4085-a195-f9a97c3d7578",
+        "8f6dff4e-9338-4316-a982-c1690971d0d4"
+      ]
+    }
+  }
+}
