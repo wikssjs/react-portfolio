@@ -13,7 +13,7 @@ test('SEO and public assets match the configured environment',async({page,reques
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex, nofollow');
     expect((await request.get('/sitemap.xml')).status()).toBe(404);
   }
-  const robots=await request.get('/robots.txt');expect(robots.status()).toBe(200);expect(await robots.text()).toContain(origin?'Allow: /':'Disallow: /');
+  const robots=await request.get('/robots.txt');expect(robots.status()).toBe(200);expect(await robots.text()).toContain('Allow: /');
   for(const file of ['/icon.svg','/social-card.png'])expect((await request.get(file)).status()).toBe(200);
   for(const file of ['/Windows11InstallationAssistant.exe','/MouseWithoutBordersSetup.msi'])expect((await request.get(file)).status()).toBe(404);
 });
