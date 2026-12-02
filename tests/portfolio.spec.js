@@ -29,7 +29,7 @@ test('case mobile, fallback images, focus and clean console',async({page})=>{
   expect(errors).toEqual([]);
 });
 test('contact, PDFs and legacy redirects',async({page,request})=>{
-  for(const [locale,pdf] of [['fr','/James-cv-2025.pdf'],['en','/james-cv-2025-EN.pdf']]){
+  for(const [locale,pdf] of [['fr','/James_Bell.pdf'],['en','/james-cv-2025-EN.pdf']]){
     await page.goto(locale==='fr'?'/':'/en');
     const links=page.locator('a[href^="mailto:"]');
     expect(await links.count()).toBeGreaterThan(0);

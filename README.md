@@ -45,7 +45,7 @@ Sans variable, le portfolio est volontairement en **noindex** : aucun domaine in
 - `content/copy.mjs` : libellés et textes communs.
 - `styles/Portfolio.module.css`, `styles/CaseStudy.module.css` : design.
 - `public/projects/` : captures des sites publics (1440 × 1000).
-- `public/James-cv-2025.pdf`, `public/james-cv-2025-EN.pdf` : CV existants, non actualisés par cette refonte. Respecter la casse.
+- `public/James_Bell.pdf` : CV français actuel. `public/James-cv-2025.pdf` conserve une copie identique pour les anciens liens. `public/james-cv-2025-EN.pdf` : CV anglais inchangé. Respecter la casse.
 - `public/social-card.svg` : source de la carte de partage ; réexporter le PNG 1200 × 630 après modification.
 
 Les anciennes routes /web, /android, /apropos et /contact redirigent côté serveur vers les sections correspondantes. Aucun formulaire ne simule un envoi : le bouton de contact ouvre le logiciel de messagerie.
