@@ -11,3 +11,11 @@
 /* Contain the rotated decorative orbit without clipping any document text. */
 .hero{overflow:clip}
 .heroContent{min-width:0}
+/* Vector arrows keep their shape and alignment across mobile font fallbacks. */
+.textLink,.footer>div>a{display:inline-flex;align-items:center;gap:8px}
+.textLink svg,.footer>div>a svg,.cvSmall svg,.heroBottom svg{font-size:16px}
+.windowBar{align-items:center}
+.windowBar svg,.sceneCaption svg{font-size:14px}
+.sceneCaption>span:last-child{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.button>span,.arrow{display:inline-flex;align-items:center;flex-shrink:0}
+.heroBottom>span:last-child{align-items:center}

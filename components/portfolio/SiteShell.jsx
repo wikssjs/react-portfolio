@@ -2,6 +2,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
+import ArrowIcon from './ArrowIcon';
 import { getProfile } from '../../content/profile.mjs';
 import { getCopy } from '../../content/copy.mjs';
 import { getPageSeo, getSiteUrl } from '../../lib/site-url.mjs';
@@ -33,11 +34,11 @@ export default function SiteShell({ locale='fr', title, description, children, n
       </nav>
       <div className={s.navActions}>
         <Link href={languagePath} locale={locale==='fr'?'en':'fr'} hrefLang={locale==='fr'?'en':'fr'} aria-label={locale==='fr'?'Switch to English':'Passer en français'} onClick={closeMenu}>{locale==='fr'?'EN':'FR'}</Link>
-        <a className={s.cvSmall} href={profile.cvHref} download>{c.cv} <span aria-hidden="true">↗</span></a>
+        <a className={s.cvSmall} href={profile.cvHref} download>{c.cv} <ArrowIcon direction="down" /></a>
       </div>
     </header>
     <noscript><style>{`#main-nav{display:flex!important;position:static!important;flex-wrap:wrap}`}</style></noscript>
     <main id="main" tabIndex={-1}>{children}</main>
-    <footer className={s.footer}><Link href="/" locale={locale} className={s.brand}>james bell<span aria-hidden="true">.</span></Link><p>© {new Date().getFullYear()} · {c.rights}</p><div><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></div></footer>
+    <footer className={s.footer}><Link href="/" locale={locale} className={s.brand}>james bell<span aria-hidden="true">.</span></Link><p>© {new Date().getFullYear()} · {c.rights}</p><div><a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowIcon /></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowIcon /></a></div></footer>
   </>;
 }
